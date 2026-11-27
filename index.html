@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dylan Zhou — Graphic Design & Photography</title>
+<meta name="description" content="Dylan Zhou — graphic designer and photographer based in Auckland, New Zealand. Key visuals, poster series, documentary photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0e0f; --panel:#141617; --ink:#f4f3f0; --dim:#9aa0a4; --faint:#5e6468;
+  --line:#1f2325; --accent:#d4603a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Inter','Noto Sans SC',system-ui,sans-serif;font-weight:400;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.w{width:min(1240px,100% - 48px);margin-inline:auto}
+@media(max-width:640px){.w{width:min(1240px,100% - 32px)}}
+a{color:inherit}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;
+    border-bottom:1px solid transparent}
+nav.on{background:rgba(13,14,15,.82);backdrop-filter:blur(16px) saturate(140%);border-color:var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:66px}
+nav .brand{font-size:15px;font-weight:500;letter-spacing:.2px}
+nav .links{display:flex;gap:30px}
+nav .links a{color:var(--dim);text-decoration:none;font-size:13.5px;letter-spacing:.3px;transition:color .2s}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:600px){nav .links{gap:18px}nav .links a{font-size:12.5px}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding:120px 0 80px;
+      overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 55% at 78% 42%,rgba(212,96,58,.13),transparent 68%)}
+.hero .w{display:grid;grid-template-columns:1.12fr .88fr;gap:70px;align-items:center;
+         position:relative;z-index:2}
+.hero h1{font-size:clamp(50px,9.2vw,112px);line-height:.92;letter-spacing:-.035em;font-weight:300}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .kicker{font-size:12px;letter-spacing:3.4px;text-transform:uppercase;color:var(--faint);
+              margin-bottom:26px}
+.hero .lede{margin-top:30px;font-size:clamp(16px,1.6vw,19px);color:var(--dim);max-width:48ch;
+            font-weight:300;line-height:1.72}
+.hero .lede b{color:var(--ink);font-weight:500}
+.hero .cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;text-decoration:none;
+     font-size:14px;font-weight:500;letter-spacing:.2px;transition:.22s}
+.btn.solid{background:var(--ink);color:#0d0e0f}
+.btn.solid:hover{background:var(--accent);color:#fff}
+.btn.ghost{border:1px solid #30363a;color:var(--dim)}
+.btn.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.hero figure{position:relative}
+.hero figure img{width:100%;height:auto;display:block;border-radius:4px;
+  box-shadow:0 36px 90px rgba(0,0,0,.68);transform:rotate(1.4deg)}
+@media(max-width:900px){
+  .hero{min-height:auto;padding:110px 0 60px}
+  .hero .w{grid-template-columns:1fr;gap:44px}
+  .hero figure{max-width:300px}
+}
+
+/* ---------- section ---------- */
+section{padding:clamp(70px,9vw,124px) 0;border-top:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;
+       flex-wrap:wrap;margin-bottom:12px}
+.shead h2{font-size:clamp(28px,4vw,46px);font-weight:300;letter-spacing:-.025em;line-height:1.1}
+.shead .meta{font-size:11.5px;letter-spacing:2.6px;text-transform:uppercase;color:var(--faint);
+             padding-bottom:9px;white-space:nowrap}
+.note{max-width:62ch;color:var(--dim);font-size:15.5px;font-weight:300;margin-top:20px}
+.note b{color:var(--ink);font-weight:500}
+
+/* ---------- poster series ---------- */
+.series{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.series figure{margin:0}
+.series .fr{overflow:hidden;border-radius:3px;background:#000}
+.series img{width:100%;height:auto;display:block;transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.series figure:hover img{transform:scale(1.035)}
+.series figcaption{margin-top:13px;font-size:13px;color:var(--dim)}
+.series figcaption span{display:block;color:var(--faint);font-size:11.5px;margin-top:2px;
+                        letter-spacing:.4px}
+@media(max-width:860px){.series{grid-template-columns:repeat(2,1fr);gap:16px}}
+
+.feature{margin-top:76px;display:grid;grid-template-columns:.95fr 1.05fr;gap:58px;align-items:center}
+.feature img{width:100%;height:auto;display:block;border-radius:3px;
+             box-shadow:0 26px 64px rgba(0,0,0,.6)}
+.feature h3{font-size:clamp(24px,3vw,34px);font-weight:300;letter-spacing:-.02em;line-height:1.18}
+.feature .sub{color:var(--faint);font-size:13px;letter-spacing:.4px;margin-top:9px}
+.feature p{color:var(--dim);font-size:15.5px;font-weight:300;margin-top:22px;max-width:44ch}
+@media(max-width:860px){.feature{grid-template-columns:1fr;gap:30px}}
+
+/* ---------- photography ---------- */
+.grid{margin-top:52px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.grid a{display:block;overflow:hidden;border-radius:3px;background:#000;line-height:0}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;
+          transition:transform .6s cubic-bezier(.2,.7,.3,1),opacity .3s}
+.grid a:hover img{transform:scale(1.04)}
+.s4{grid-column:span 4;aspect-ratio:3/2}
+.s2{grid-column:span 2;aspect-ratio:1/1}
+.s3{grid-column:span 3;aspect-ratio:3/2}
+@media(max-width:760px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .s4,.s3,.s2{grid-column:span 2;aspect-ratio:3/2}
+}
+
+/* ---------- footer ---------- */
+footer{padding:clamp(70px,9vw,120px) 0 86px;border-top:1px solid var(--line)}
+footer h2{font-size:clamp(34px,6.5vw,76px);font-weight:300;letter-spacing:-.035em;line-height:1}
+footer h2 em{font-style:italic;color:var(--accent)}
+.rows{margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:30px;border-top:1px solid var(--line);padding-top:32px}
+.rows div span{display:block;font-size:11px;letter-spacing:2.4px;text-transform:uppercase;
+               color:var(--faint);margin-bottom:9px}
+.rows div a,.rows div p{font-size:15.5px;color:var(--dim);text-decoration:none;font-weight:300}
+.rows div a:hover{color:var(--ink)}
+.fine{margin-top:56px;font-size:12.5px;color:#3f4549;max-width:64ch;line-height:1.7}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="w">
+  <div class="brand">Dylan Zhou</div>
+  <div class="links">
+    <a href="#work">Work</a><a href="#photo">Photography</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <div class="kicker">Auckland, New Zealand</div>
+    <h1>Graphic design<br>&amp; <em>photography</em></h1>
+    <p class="lede">Dylan Zhou. Key visuals and poster design for <b>Mango TV</b>.</p>
+  </div>
+  <figure><img src="img/hero.jpg" alt="Poster from the 小巷人家 calendar series"></figure>
+</div></header>
+
+<section id="work"><div class="w">
+  <div class="shead rv">
+    <h2>《小巷人家》<br>Calendar poster series</h2>
+    <div class="meta">Mango TV · 2024</div>
+  </div>
+  <div class="series rv">
+    <figure><div class="fr"><img src="img/guan.jpg" alt="Guan Xiaotong poster"></div>
+      <figcaption>Guan Xiaotong<span>饰 庄筱婷 · 1970</span></figcaption></figure>
+    <figure><div class="fr"><img src="img/lu.jpg" alt="Lu Yuxiao poster"></div>
+      <figcaption>Lu Yuxiao<span>饰 李佳 · 1967</span></figcaption></figure>
+    <figure><div class="fr"><img src="img/li.jpg" alt="Li Guangjie poster"></div>
+      <figcaption>Li Guangjie<span>饰 林武峰 · 1944</span></figcaption></figure>
+    <figure><div class="fr"><img src="img/lin.jpg" alt="Wang Anyu poster"></div>
+      <figcaption>Wang Anyu<span>饰 林栋哲 · 1969</span></figcaption></figure>
+  </div>
+
+  <div class="feature rv">
+    <img src="img/guan.jpg" alt="Lead poster, detail">
+    <div>
+      <h3>Same template,<br>different decade</h3>
+      <div class="sub">Compositing · colour matching · Photoshop</div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="shead rv">
+    <h2>National Day<br>key visual</h2>
+    <div class="meta">《好运家 Once Again》 · 2024.10.01</div>
+  </div>
+  <div class="feature rv" style="margin-top:46px">
+    <img src="img/hyj.jpg" alt="Once Again National Day key visual">
+    <div>
+      <h3>Built for a single date</h3>
+      <div class="sub">Red, gold, cream · 节庆主视觉</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="photo"><div class="w">
+  <div class="shead rv">
+    <h2>Photography</h2>
+    <div class="meta">Sony A7 IV</div>
+  </div>
+  <div class="grid rv">
+    <a href="img/ph1.jpg" class="s4"><img src="img/ph1.jpg" alt="Two workers on a raft"></a>
+    <a href="img/ph2.jpg" class="s2"><img src="img/ph2.jpg" alt="Figure crossing a bridge below snowy mountains"></a>
+    <a href="img/ph3.jpg" class="s2"><img src="img/ph3.jpg" alt="Lotus harvest"></a>
+    <a href="img/ph4.jpg" class="s4"><img src="img/ph4.jpg" alt="Green valley and stream"></a>
+    <a href="img/ph5.jpg" class="s3"><img src="img/ph5.jpg" alt="Night street and colonnade"></a>
+    <a href="img/ph6.jpg" class="s3"><img src="img/ph6.jpg" alt="Backlit reeds"></a>
+  </div>
+</div></section>
+
+<footer id="contact"><div class="w">
+  <h2 class="rv">Contact</h2>
+  <div class="rows rv">
+    <div><span>Email</span><a href="mailto:dylanzhou218@gmail.com">dylanzhou218@gmail.com</a></div>
+    <div><span>Phone</span><a href="tel:+64274621026">027 462 1026</a></div>
+    <div><span>Based in</span><p>Auckland, New Zealand</p></div>
+    <div><span>Elsewhere</span><a href="https://www.behance.net/diyangzhou1">Behance</a></div>
+  </div>
+  <p class="fine">Work produced during my internship at Mango TV. © Dylan Zhou.</p>
+</div></footer>
+
+<script>
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('on',scrollY>24);
+onScroll();addEventListener('scroll',onScroll,{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
